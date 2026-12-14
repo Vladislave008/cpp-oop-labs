@@ -1,0 +1,21 @@
+\documentclass[12pt, a4paper, fleqn]{article}
+\usepackage{styles/log-style}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\DeclareRobustCommand{\code}[1]{{\small\texttt{\detokenize{#1}}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\hypersetup{
+  pdftitle={Лабораторная работа 6. Электронная библиотека. Вариант 5},
+  pdfauthor={Яшнов В.А.},
+  pdfsubject={STL, SOLID, CQRS, C++20}
+}
+\lstset{captionpos=t, aboveskip=10pt, belowskip=10pt}
+\begin{document}
+\input{src/titlepage.tex}
+\input{src/problem.tex}
+\input{src/src.tex}
+\input{src/listings.tex}
+\input{src/benchmark.tex}
+\input{src/thinks.tex}
+\input{src/literature.tex}
+\end{document}

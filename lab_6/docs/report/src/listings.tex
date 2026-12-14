@@ -1,0 +1,60 @@
+\section{Ключевые фрагменты реализации}
+Ниже приведены наиболее значимые фрагменты текущих исходников. Листинги подключаются непосредственно из файлов проекта. Номера слева соответствуют строкам исходного файла.
+
+\subsection{Полиморфные подписки}
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=21,lastline=36,firstnumber=21,caption={Интерфейс подписки: entities.h}]{../../src/entities.h}
+\end{minipage}\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=25,lastline=35,firstnumber=25,caption={Различие тарифов и доступа: entities.cpp}]{../../src/entities.cpp}
+\end{minipage}\par
+
+
+Сервис работает через \code{Subscription} и не проверяет конкретный тип объекта. Методы цены, лимита и доступа выбираются виртуальным вызовом. Конструкторы наследуются через \code{using Subscription::Subscription}.
+
+\subsection{Общий интерфейс таблиц}
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=11,lastline=20,firstnumber=11,caption={Контракт хранилища: repository.h}]{../../src/repository.h}
+\end{minipage}\par
+
+
+Конкретный \code{MapRepository<T>} реализует этот контракт с помощью \code{std::map}. Определения шаблонных методов размещены в заголовке: они доступны компилятору при создании версий для \code{Book}, \code{User} и \code{Subscription}.
+
+\subsection{Фабрики и регистрация}
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=30,lastline=40,firstnumber=30,caption={Создание объекта через реестр: registry.h}]{../../src/registry.h}
+\end{minipage}\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=35,lastline=40,firstnumber=35,caption={Регистрация видов и критериев в одном месте: criterion.cpp}]{../../src/criterion.cpp}
+\end{minipage}\par
+
+
+Неизвестный ключ и пустой результат фабрики отклоняются. Выбор фабрики не требует ветвления по конкретным типам в меню. Для нового поиска по автору достаточно написать наследника \code{BookCriterion} и зарегистрировать фабрику с ключом \code{author}.
+
+\subsection{Выборки, агрегаты и целостность}
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=139,lastline=145,firstnumber=139,caption={Отбор книг стандартным алгоритмом: library.cpp}]{../../src/library.cpp}
+\end{minipage}\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=153,lastline=161,firstnumber=153,caption={Средний рейтинг с обработкой пустой таблицы: library.cpp}]{../../src/library.cpp}
+\end{minipage}\par
+
+
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=65,lastline=82,firstnumber=65,caption={Проверки владельца и единственности подписки: library.cpp}]{../../src/library.cpp}
+\end{minipage}\par
+
+
+Во время изменения собственная запись с тем же ID исключается из проверки дубликата. Фабрика должна вернуть подписку с запрошенными ID, иначе операция отклоняется.
+
+\par\noindent\begin{minipage}{\linewidth}
+\lstinputlisting[style=cppstyle,firstline=183,lastline=187,firstnumber=183,caption={Общий Library связывает хранилища и сервисы: library.cpp}]{../../src/library.cpp}
+\end{minipage}\par
+
+
